@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatMetrics - Music Analytics Dashboard</title>
+    <!-- Bootstrap CSS CDN requested by user -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Layout Wrapper -->
+    <div class="d-flex" id="wrapper">
+        
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+
+        <!-- Sidebar -->
+        <div class="sidebar bg-black" id="sidebar-wrapper">
+            <div class="sidebar-heading text-center py-4 fs-4 fw-bold text-primary d-flex align-items-center justify-content-center">
+                <i class="bi bi-soundwave me-2 fs-3"></i>BeatMetrics
+            </div>
+            <div class="list-group list-group-flush mt-3 px-3">
+                <a href="#" onclick="showSection('dashboard')" class="list-group-item list-group-item-action bg-transparent text-light active border-0 rounded mb-2 d-flex align-items-center nav-btn" data-target="dashboard">
+                    <i class="bi bi-grid-1x2-fill me-3 fs-5"></i> Dashboard
+                </a>
+                <a href="#" onclick="showSection('my-tracks')" class="list-group-item list-group-item-action bg-transparent text-secondary border-0 rounded mb-2 sidebar-link d-flex align-items-center nav-btn" data-target="my-tracks">
+                    <i class="bi bi-music-note-list me-3 fs-5"></i> My Tracks
+                </a>
+                <a href="#" onclick="showSection('analytics')" class="list-group-item list-group-item-action bg-transparent text-secondary border-0 rounded mb-2 sidebar-link d-flex align-items-center nav-btn" data-target="analytics">
+                    <i class="bi bi-bar-chart-fill me-3 fs-5"></i> Analytics
+                </a>
+                <a href="#" onclick="showSection('audience')" class="list-group-item list-group-item-action bg-transparent text-secondary border-0 rounded mb-2 sidebar-link d-flex align-items-center nav-btn" data-target="audience">
+                    <i class="bi bi-people-fill me-3 fs-5"></i> Audience
+                </a>
+                <a href="#" onclick="showSection('settings')" class="list-group-item list-group-item-action bg-transparent text-secondary border-0 rounded sidebar-link d-flex align-items-center mt-5 nav-btn" data-target="settings">
+                    <i class="bi bi-gear-fill me-3 fs-5"></i> Settings
+                </a>
+            </div>
+            
+            <!-- Sidebar Bottom Promotion -->
+            <div class="mt-auto p-3 position-absolute bottom-0 w-100 d-none d-md-block">
+                <div class="bg-dark-subtle rounded p-3 text-center border border-secondary border-opacity-25">
+                    <h6 class="text-white mb-2">Pro Plan</h6>
+                    <p class="text-secondary small mb-3">Get advanced analytics and insights.</p>
+                    <button class="btn btn-primary btn-sm w-100 rounded-pill fw-bold">Upgrade Now</button>
+                </div>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="w-100">
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10 d-flex align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary d-md-none me-3" id="menu-toggle"><i class="bi bi-list fs-4"></i></button>
+                    <h4 class="m-0 fw-bold d-none d-sm-block section-title-top">Dashboard</h4>
+                </div>
+                <div class="ms-auto d-flex align-items-center">
+                    <div class="input-group search-bar me-4 d-none d-lg-flex">
+                        <span class="input-group-text border-0 text-secondary" id="search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control border-0 text-light shadow-none" placeholder="Search tracks, albums..." aria-label="Search" aria-describedby="search-icon">
+                    </div>
+                    <button class="btn btn-outline-secondary rounded-circle me-3 icon-btn"><i class="bi bi-bell"></i></button>
+                    <img src="https://ui-avatars.com/api/?name=Artist&background=1DB954&color=fff&bold=true" alt="Profile" class="rounded-circle profile-img">
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="container-fluid px-4 pt-4 pb-5 content-container">
+                
+                <!-- SECTION 1: DASHBOARD -->
+                <div id="dashboard" class="content-section fade-in">
+                    <!-- Statistics Cards -->
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card stat-card h-100 border-0 bg-dark-subtle text-light p-3">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="card-title text-secondary mb-0 fw-semibold">Total Streams</h6>
+                                        <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle">
+                                            <i class="bi bi-play-circle-fill"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="fw-bold mb-2">2.4M</h3>
+                                    <p class="text-success small mb-0 fw-medium"><i class="bi bi-arrow-up-right me-1"></i>+12.5% this month</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card stat-card h-100 border-0 bg-dark-subtle text-light p-3">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="card-title text-secondary mb-0 fw-semibold">Monthly Listeners</h6>
+                                        <div class="icon-box bg-info bg-opacity-10 text-info rounded-circle">
+                                            <i class="bi bi-headphones"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="fw-bold mb-2">845K</h3>
+                                    <p class="text-success small mb-0 fw-medium"><i class="bi bi-arrow-up-right me-1"></i>+5.2% this month</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card stat-card h-100 border-0 bg-dark-subtle text-light p-3">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="card-title text-secondary mb-0 fw-semibold">Revenue</h6>
+                                        <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                            <i class="bi bi-currency-dollar"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="fw-bold mb-2">$12,450</h3>
+                                    <p class="text-success small mb-0 fw-medium"><i class="bi bi-arrow-up-right me-1"></i>+8.1% this month</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card stat-card h-100 border-0 bg-dark-subtle text-light p-3">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="card-title text-secondary mb-0 fw-semibold">New Followers</h6>
+                                        <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle">
+                                            <i class="bi bi-person-plus-fill"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="fw-bold mb-2">1,204</h3>
+                                    <p class="text-danger small mb-0 fw-medium"><i class="bi bi-arrow-down-right me-1"></i>-1.5% this month</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trending Tracks Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0">Trending Tracks</h4>
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="showSection('my-tracks')">View All</button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card bg-dark-subtle border-0 custom-table-card overflow-auto">
+                                <div class="card-body p-0">
+                                    <table class="table table-dark table-hover table-borderless align-middle mb-0 custom-table" style="min-width: 600px;">
+                                        <thead class="text-secondary">
+                                            <tr>
+                                                <th scope="col" class="ps-4">#</th>
+                                                <th scope="col">Title</th>
+                                                <th scope="col">Daily Streams</th>
+                                                <th scope="col">Trend</th>
+                                                <th scope="col" class="pe-4 text-end">Duration</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row" class="ps-4 text-secondary">1</th>
+                                                <td>
+                                                    <div class="d-flex align-items-center py-1">
+                                                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=150&h=150&fit=crop" class="track-img rounded-3 me-3 shadow-sm" alt="Midnight Echoes Cover">
+                                                        <div>
+                                                            <h6 class="mb-1 text-light fw-semibold">Midnight Echoes</h6>
+                                                            <small class="text-secondary">Synthwave Album</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="fw-medium">45,231</td>
+                                                <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2"><i class="bi bi-graph-up me-1"></i> Up</span></td>
+                                                <td class="pe-4 text-end text-secondary">3:42</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row" class="ps-4 text-secondary">2</th>
+                                                <td>
+                                                    <div class="d-flex align-items-center py-1">
+                                                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&h=150&fit=crop" class="track-img rounded-3 me-3 shadow-sm" alt="Neon Lights Cover">
+                                                        <div>
+                                                            <h6 class="mb-1 text-light fw-semibold">Neon Lights</h6>
+                                                            <small class="text-secondary">Single</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="fw-medium">32,105</td>
+                                                <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2"><i class="bi bi-graph-up me-1"></i> Up</span></td>
+                                                <td class="pe-4 text-end text-secondary">2:58</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row" class="ps-4 text-secondary">3</th>
+                                                <td>
+                                                    <div class="d-flex align-items-center py-1">
+                                                        <img src="https://images.unsplash.com/photo-1493225457124-a1a2a4726b27?w=150&h=150&fit=crop" class="track-img rounded-3 me-3 shadow-sm" alt="Acoustic Sunset Cover">
+                                                        <div>
+                                                            <h6 class="mb-1 text-light fw-semibold">Acoustic Sunset</h6>
+                                                            <small class="text-secondary">Unplugged</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="fw-medium">18,940</td>
+                                                <td><span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2"><i class="bi bi-graph-down me-1"></i> Down</span></td>
+                                                <td class="pe-4 text-end text-secondary">4:15</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: MY TRACKS -->
+                <div id="my-tracks" class="content-section d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0">My Catalog</h4>
+                        <div>
+                            <button class="btn btn-outline-secondary btn-sm me-2"><i class="bi bi-filter"></i> Filter</button>
+                            <button class="btn btn-primary btn-sm fw-bold"><i class="bi bi-cloud-upload"></i> Upload</button>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <!-- Track Card 1 -->
+                        <div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
+                            <div class="card bg-dark-subtle border-0 h-100 track-card">
+                                <div class="position-relative overflow-hidden rounded-top-3">
+                                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=400&fit=crop" class="card-img-top track-cover-img" alt="Track Cover">
+                                    <div class="play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-dark bg-opacity-50 opacity-0 transition-opacity">
+                                        <button class="btn btn-primary rounded-circle play-btn-lg"><i class="bi bi-play-fill fs-2"></i></button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold text-light mb-1 text-truncate">Midnight Echoes</h6>
+                                    <p class="card-text text-secondary small mb-3 text-truncate">Synthwave Album</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary small fw-medium"><i class="bi bi-play-circle me-1"></i>2.4M</span>
+                                        <span class="text-secondary small bg-dark px-2 py-1 rounded">3:42</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Track Card 2 -->
+                        <div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
+                            <div class="card bg-dark-subtle border-0 h-100 track-card">
+                                <div class="position-relative overflow-hidden rounded-top-3">
+                                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=400&fit=crop" class="card-img-top track-cover-img" alt="Track Cover">
+                                    <div class="play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-dark bg-opacity-50 opacity-0 transition-opacity">
+                                        <button class="btn btn-primary rounded-circle play-btn-lg"><i class="bi bi-play-fill fs-2"></i></button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold text-light mb-1 text-truncate">Neon Lights</h6>
+                                    <p class="card-text text-secondary small mb-3 text-truncate">Single</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary small fw-medium"><i class="bi bi-play-circle me-1"></i>1.2M</span>
+                                        <span class="text-secondary small bg-dark px-2 py-1 rounded">2:58</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Track Card 3 -->
+                        <div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
+                            <div class="card bg-dark-subtle border-0 h-100 track-card">
+                                <div class="position-relative overflow-hidden rounded-top-3">
+                                    <img src="https://images.unsplash.com/photo-1493225457124-a1a2a4726b27?w=400&h=400&fit=crop" class="card-img-top track-cover-img" alt="Track Cover">
+                                    <div class="play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-dark bg-opacity-50 opacity-0 transition-opacity">
+                                        <button class="btn btn-primary rounded-circle play-btn-lg"><i class="bi bi-play-fill fs-2"></i></button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold text-light mb-1 text-truncate">Acoustic Sunset</h6>
+                                    <p class="card-text text-secondary small mb-3 text-truncate">Unplugged</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary small fw-medium"><i class="bi bi-play-circle me-1"></i>890K</span>
+                                        <span class="text-secondary small bg-dark px-2 py-1 rounded">4:15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Track Card 4 -->
+                        <div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
+                            <div class="card bg-dark-subtle border-0 h-100 track-card">
+                                <div class="position-relative overflow-hidden rounded-top-3">
+                                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=400&fit=crop" class="card-img-top track-cover-img" alt="Track Cover">
+                                    <div class="play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-dark bg-opacity-50 opacity-0 transition-opacity">
+                                        <button class="btn btn-primary rounded-circle play-btn-lg"><i class="bi bi-play-fill fs-2"></i></button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold text-light mb-1 text-truncate">City Grooves</h6>
+                                    <p class="card-text text-secondary small mb-3 text-truncate">EP Release</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary small fw-medium"><i class="bi bi-play-circle me-1"></i>540K</span>
+                                        <span class="text-secondary small bg-dark px-2 py-1 rounded">3:10</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: ANALYTICS -->
+                <div id="analytics" class="content-section d-none">
+                    <h4 class="fw-bold mb-4">Analytics Overview</h4>
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card bg-dark-subtle border-0 p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5 class="fw-bold mb-0">Streams Last 7 Days</h5>
+                                    <span class="badge bg-secondary bg-opacity-25 text-light px-3 py-2">This Week</span>
+                                </div>
+                                <!-- CSS-based Chart Mockup -->
+                                <div class="chart-placeholder d-flex align-items-end justify-content-between pt-3 border-bottom border-secondary border-opacity-25" style="height: 250px;">
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 40%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 60%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 30%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 85%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 50%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 95%"></div></div>
+                                    <div class="w-100 px-1 px-sm-2 d-flex flex-column justify-content-end h-100 chart-bar-container"><div class="bg-primary rounded-top w-100 transition-height" style="height: 70%"></div></div>
+                                </div>
+                                <div class="d-flex justify-content-between text-secondary small mt-3 px-2">
+                                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card bg-dark-subtle border-0 p-4 h-100">
+                                <h5 class="fw-bold mb-4">Traffic Sources</h5>
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between mb-2"><span class="small fw-medium text-light"><i class="bi bi-music-note-list text-primary me-2"></i>Playlists</span><span class="small text-secondary">65%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between mb-2"><span class="small fw-medium text-light"><i class="bi bi-person-badge text-info me-2"></i>Profile & Catalog</span><span class="small text-secondary">20%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between mb-2"><span class="small fw-medium text-light"><i class="bi bi-link-45deg text-warning me-2"></i>Direct Links</span><span class="small text-secondary">10%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between mb-2"><span class="small fw-medium text-light"><i class="bi bi-share text-secondary me-2"></i>Other</span><span class="small text-secondary">5%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 5%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: AUDIENCE -->
+                <div id="audience" class="content-section d-none">
+                    <h4 class="fw-bold mb-4">Audience Demographics</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card bg-dark-subtle border-0 p-4 h-100">
+                                <h5 class="fw-bold mb-4">Gender & Age</h5>
+                                <div class="d-flex align-items-center mb-5 justify-content-around">
+                                    <div class="text-center">
+                                        <h2 class="text-primary mb-1 fw-bold">58%</h2>
+                                        <span class="text-secondary small fw-medium">Male</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <h2 class="text-info mb-1 fw-bold">40%</h2>
+                                        <span class="text-secondary small fw-medium">Female</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <h2 class="text-warning mb-1 fw-bold">2%</h2>
+                                        <span class="text-secondary small fw-medium">Other</span>
+                                    </div>
+                                </div>
+                                
+                                <h6 class="text-secondary mb-3 small fw-bold text-uppercase">Age Distribution</h6>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1"><span class="small text-light">18-22</span><span class="small text-secondary">42%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-primary" style="width: 42%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1"><span class="small text-light">23-27</span><span class="small text-secondary">28%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-primary opacity-75" style="width: 28%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1"><span class="small text-light">28-34</span><span class="small text-secondary">15%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-primary opacity-50" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between mb-1"><span class="small text-light">35+</span><span class="small text-secondary">15%</span></div>
+                                    <div class="progress" style="height: 8px; background-color: #2a2a2a;">
+                                        <div class="progress-bar bg-primary opacity-25" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark-subtle border-0 p-4 h-100">
+                                <h5 class="fw-bold mb-4">Top Countries</h5>
+                                <ul class="list-group list-group-flush bg-transparent">
+                                    <li class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <div><i class="bi bi-globe-americas me-3 fs-5 text-primary"></i> <span class="fw-medium">United States</span></div>
+                                        <span class="fw-bold fs-5">250K</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <div><i class="bi bi-globe-europe-africa me-3 fs-5 text-info"></i> <span class="fw-medium">United Kingdom</span></div>
+                                        <span class="fw-bold fs-5">180K</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <div><i class="bi bi-globe-americas me-3 fs-5 text-danger"></i> <span class="fw-medium">Canada</span></div>
+                                        <span class="fw-bold fs-5">120K</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <div><i class="bi bi-globe-asia-australia me-3 fs-5 text-warning"></i> <span class="fw-medium">Australia</span></div>
+                                        <span class="fw-bold fs-5">95K</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light px-0 py-3 border-0 d-flex justify-content-between align-items-center">
+                                        <div><i class="bi bi-globe-europe-africa me-3 fs-5 text-success"></i> <span class="fw-medium">Germany</span></div>
+                                        <span class="fw-bold fs-5">78K</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: SETTINGS -->
+                <div id="settings" class="content-section d-none">
+                    <div class="card bg-dark-subtle border-0 p-4 mx-auto" style="max-width: 800px;">
+                        <h4 class="fw-bold mb-4">Profile Settings</h4>
+                        <form>
+                            <div class="row mb-4">
+                                <div class="col-sm-4 d-flex flex-column align-items-center justify-content-center mb-4 mb-sm-0">
+                                    <div class="position-relative mb-3">
+                                        <img src="https://ui-avatars.com/api/?name=Artist&background=1DB954&color=fff&bold=true&size=120" alt="Profile" class="rounded-circle profile-img-lg shadow">
+                                        <button type="button" class="btn btn-primary position-absolute bottom-0 end-0 rounded-circle edit-profile-btn" style="width:35px;height:35px;padding:0;"><i class="bi bi-pencil"></i></button>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill">Remove Photo</button>
+                                </div>
+                                <div class="col-sm-8">
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary small fw-medium">Artist Name</label>
+                                        <input type="text" class="form-control bg-dark border-secondary border-opacity-25 text-light shadow-none" value="BeatMetrics Artist">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary small fw-medium">Email Address</label>
+                                        <input type="email" class="form-control bg-dark border-secondary border-opacity-25 text-light shadow-none" value="artist@beatmetrics.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary small fw-medium">Bio</label>
+                                        <textarea class="form-control bg-dark border-secondary border-opacity-25 text-light shadow-none" rows="3">Electronic music producer and synthwave enthusiast based in the digital realm.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="border-secondary border-opacity-25 my-4">
+                            
+                            <h5 class="fw-bold mb-3">Preferences</h5>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input bg-dark border-secondary shadow-none" type="checkbox" role="switch" id="emailNotif" checked>
+                                <label class="form-check-label text-light ms-2" for="emailNotif">Email Notifications <br><small class="text-secondary">Receive daily stats and updates.</small></label>
+                            </div>
+                            <div class="form-check form-switch mb-4">
+                                <input class="form-check-input bg-dark border-secondary shadow-none" type="checkbox" role="switch" id="publicProfile">
+                                <label class="form-check-label text-light ms-2" for="publicProfile">Public Profile <br><small class="text-secondary">Allow fans to view your artist page.</small></label>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end mt-4">
+                                <button type="button" class="btn btn-outline-secondary me-3 px-4 rounded-pill">Cancel</button>
+                                <button type="button" class="btn btn-primary fw-bold text-dark px-4 rounded-pill">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- /#page-content-wrapper -->
+
+    </div>
+    <!-- /#wrapper -->
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Logic for Navigation & Responsiveness -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const wrapper = document.getElementById('wrapper');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+
+        // Toggle sidebar on mobile
+        menuToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            wrapper.classList.toggle('toggled');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        mobileOverlay.addEventListener('click', () => {
+            wrapper.classList.remove('toggled');
+        });
+
+        // Function to switch between sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('d-none');
+                section.classList.remove('fade-in');
+            });
+            
+            // Show target section
+            const target = document.getElementById(sectionId);
+            target.classList.remove('d-none');
+            
+            // Trigger reflow to restart animation
+            void target.offsetWidth; 
+            target.classList.add('fade-in');
+            
+            // Update active state on navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-light');
+                btn.classList.add('text-secondary');
+            });
+            
+            const activeBtn = document.querySelector(`.nav-btn[data-target="${sectionId}"]`);
+            if(activeBtn) {
+                activeBtn.classList.add('active', 'text-light');
+                activeBtn.classList.remove('text-secondary');
+            }
+            
+            // Update topbar title
+            const titleElem = document.querySelector('.section-title-top');
+            const titles = {
+                'dashboard': 'Dashboard',
+                'my-tracks': 'My Catalog',
+                'analytics': 'Analytics Overview',
+                'audience': 'Audience Demographics',
+                'settings': 'Settings'
+            };
+            if(titleElem) titleElem.textContent = titles[sectionId];
+            
+            // Auto-close sidebar on mobile after clicking a link
+            if(window.innerWidth < 768) {
+                wrapper.classList.remove('toggled');
+            }
+        }
+    </script>
+</body>
+</html>

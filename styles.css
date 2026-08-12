@@ -1,0 +1,266 @@
+/* Custom Styles for Music Dashboard */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212 !important; /* Deep dark background */
+}
+
+/* Typography & Colors */
+.text-primary {
+    color: #1DB954 !important; /* Spotify-like green for a music vibe */
+}
+.bg-primary {
+    background-color: #1DB954 !important;
+}
+.btn-primary {
+    background-color: #1DB954 !important;
+    border-color: #1DB954 !important;
+    color: #000 !important;
+}
+.btn-primary:hover {
+    background-color: #1ed760 !important;
+    border-color: #1ed760 !important;
+    color: #000 !important;
+}
+
+.bg-dark-subtle {
+    background-color: #181818 !important; /* Slightly lighter than background */
+}
+
+/* Sidebar Styles */
+#wrapper {
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    border-right: 1px solid #2a2a2a;
+    transition: margin 0.3s ease-out;
+    position: relative;
+    z-index: 1050; /* Ensure sidebar is above overlay */
+}
+
+.list-group-item.active {
+    background-color: rgba(29, 185, 84, 0.1) !important;
+    color: #1DB954 !important;
+}
+
+.sidebar-link:hover {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.3s ease;
+    transform: translateX(5px);
+}
+
+/* Search Bar */
+.search-bar {
+    width: 350px;
+    border-radius: 50px;
+    overflow: hidden;
+    background-color: #242424;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.search-bar:focus-within {
+    border-color: #444;
+}
+.search-bar .input-group-text, 
+.search-bar .form-control {
+    background-color: transparent !important;
+}
+.search-bar .form-control:focus {
+    box-shadow: none;
+}
+.search-bar .form-control::placeholder {
+    color: #888;
+}
+
+/* Topbar Elements */
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-color: #2a2a2a;
+    color: #a0a0a0;
+    transition: all 0.3s ease;
+}
+.icon-btn:hover {
+    background-color: #2a2a2a;
+    color: #fff;
+    border-color: #2a2a2a;
+    transform: scale(1.05);
+}
+.profile-img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.profile-img:hover {
+    border-color: #1DB954;
+}
+
+/* Cards */
+.stat-card {
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+/* Table */
+.custom-table-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.custom-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2a2a2a;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+}
+.custom-table td {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid #1a1a1a;
+}
+.custom-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+.custom-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Track Images */
+.track-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.track-cover-img {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Track Cards */
+.track-card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.track-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+.track-card:hover .play-overlay {
+    opacity: 1 !important;
+}
+.transition-opacity {
+    transition: opacity 0.3s ease;
+}
+.play-btn-lg {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.play-btn-lg:hover {
+    transform: scale(1.1);
+}
+
+/* Chart Bars */
+.chart-bar-container {
+    cursor: pointer;
+}
+.chart-bar-container:hover .bg-primary {
+    background-color: #1ed760 !important;
+}
+.transition-height {
+    transition: height 0.8s ease-out, background-color 0.3s ease;
+}
+
+/* Settings Form Elements */
+.profile-img-lg {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 4px solid #2a2a2a;
+}
+.form-check-input:checked {
+    background-color: #1DB954;
+    border-color: #1DB954;
+}
+
+/* Sidebar Responsiveness */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: -250px;
+        position: fixed;
+        height: 100%;
+        background-color: #000 !important;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1040; /* Below sidebar (1050) */
+    backdrop-filter: blur(3px);
+}
+#wrapper.toggled .mobile-overlay {
+    display: block;
+}
+
+/* Content Transitions */
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(15px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
